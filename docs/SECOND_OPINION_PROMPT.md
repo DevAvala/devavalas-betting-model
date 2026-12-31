@@ -26,5 +26,5 @@ RULES
 - Do not call any builder safe or guaranteed.
 
 GAME FILE:
-[paste the JSON file from games/ here]
+[paste the JSON file from data/games/ here]
 ```

@@ -6,7 +6,7 @@ import pytest
 
 from betting_model import builder, cli
 
-GAMES = sorted((Path(__file__).parent.parent / "games").glob("*.json"))
+GAMES = sorted((Path(__file__).parent.parent / "data" / "games").glob("*.json"))
 FOOTBALL = next(p for p in GAMES if "newcastle" in p.name)
 BASKETBALL = next(p for p in GAMES if "suns" in p.name)
 
