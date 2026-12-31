@@ -1,0 +1,124 @@
+{
+  "sport": "football",
+  "name": "Newcastle vs Nottingham Forest",
+  "date": "2026-12-30",
+  "notes": [
+    "Inputs blend season stats, published projections and judgement, gathered from search summaries before kick-off.",
+    "Barnes' 2.3 shots is an estimate from his shots on target, not a sourced figure.",
+    "Newcastle corners: a projection said 5.7, a season average said 4.5.",
+    "Cards: referee Simon Hooper averaged 4.5 to 5.3 yellows over six games; 4.4 is used for this match."
+  ],
+  "sources": [
+    "https://statz.ai/news/19722025-newcastle-vs-forest-predictions-betting-tips",
+    "https://statz.ai/competitions/premier-league/xg",
+    "https://statz.ai/fpl/stats/teams",
+    "https://www.fotmob.com/referees/1001072137/simon-hooper"
+  ],
+  "home": {
+    "name": "Newcastle",
+    "shots": 11.8,
+    "shots_on_target": 3.9,
+    "goals": 1.45,
+    "corners": 5.4,
+    "players": {
+      "Barnes": {
+        "shots": 2.3,
+        "on_target_rate": 0.36
+      }
+    }
+  },
+  "away": {
+    "name": "Forest",
+    "shots": 15.0,
+    "shots_on_target": 3.95,
+    "goals": 1.3,
+    "corners": 4.2,
+    "players": {
+      "Gibbs-White": {
+        "shots": 2.8,
+        "on_target_rate": 0.33
+      },
+      "Delap": {
+        "shots": 2.6,
+        "on_target_rate": 0.23
+      }
+    }
+  },
+  "cards": 4.4,
+  "legs": {
+    "players": [
+      "Gibbs-White shots on target over 0.5",
+      "Gibbs-White shots over 1.5",
+      "Gibbs-White shots over 2.5",
+      "Delap shots on target over 0.5",
+      "Delap shots over 1.5",
+      "Delap shots over 2.5",
+      "Barnes shots on target over 0.5",
+      "Barnes shots over 1.5"
+    ],
+    "general": [
+      "match corners over 7.5",
+      "match corners over 8.5",
+      "match corners over 9.5",
+      "Newcastle corners over 3.5",
+      "Newcastle corners over 4.5",
+      "Forest corners over 3.5",
+      "Forest corners over 4.5",
+      "both teams to score",
+      "match goals over 1.5",
+      "match cards over 2.5",
+      "match cards over 3.5"
+    ]
+  },
+  "builders": [
+    {
+      "legs": [
+        "Gibbs-White shots over 1.5",
+        "Barnes shots over 1.5",
+        "both teams to score"
+      ]
+    },
+    {
+      "legs": [
+        "Gibbs-White shots over 2.5",
+        "Delap shots over 1.5",
+        "Newcastle corners over 3.5"
+      ]
+    },
+    {
+      "legs": [
+        "Gibbs-White shots over 1.5",
+        "Delap shots over 2.5",
+        "Newcastle corners over 3.5"
+      ]
+    },
+    {
+      "legs": [
+        "Gibbs-White shots over 2.5",
+        "Barnes shots over 1.5",
+        "match goals over 1.5"
+      ]
+    },
+    {
+      "legs": [
+        "Delap shots over 1.5",
+        "Barnes shots over 1.5",
+        "both teams to score"
+      ]
+    },
+    {
+      "legs": [
+        "Gibbs-White shots on target over 0.5",
+        "Delap shots over 1.5",
+        "match corners over 8.5"
+      ]
+    },
+    {
+      "legs": [
+        "both teams to score",
+        "match corners over 7.5",
+        "match cards over 3.5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "sport": "basketball",
+  "name": "Phoenix Suns vs Philadelphia 76ers",
+  "date": "2026-12-31",
+  "notes": [
+    "Assumes LeBron James and Joel Embiid out for the 76ers, and Dillon Brooks out for the Suns, as reported before tip-off.",
+    "Player averages sit a little above season figures because of those absences.",
+    "'swing' is how much a player's scoring varies from night to night; these values are estimates."
+  ],
+  "sources": [
+    "https://www.phillyvoice.com/sixers-news-analysis-76ers-vs-suns-injury-report-jaylen-brown-update-joel-embiid-status-lebron-james/",
+    "https://sharpslatesports.com/nba/players/devin-booker/",
+    "https://www.nba.com/player/1630178/tyrese-maxey",
+    "https://nbamustwatch.com/player/5124612-vj-edgecombe"
+  ],
+  "home": {
+    "name": "Suns",
+    "players": {
+      "Booker": {
+        "points": 28.5,
+        "assists": 4.9,
+        "swing": 0.25
+      }
+    }
+  },
+  "away": {
+    "name": "76ers",
+    "players": {
+      "Maxey": {
+        "points": 25.5,
+        "assists": 5.5,
+        "rebounds": 3.6,
+        "threes": 3.0,
+        "swing": 0.27
+      },
+      "Edgecombe": {
+        "points": 15.5,
+        "rebounds": 4.5,
+        "swing": 0.36
+      },
+      "Brown": {
+        "points": 19.5,
+        "rebounds": 5.7,
+        "swing": 0.32
+      }
+    }
+  },
+  "home_margin": 3.5,
+  "total": 219.5,
+  "legs": {
+    "players": [
+      "Booker points over 24.5",
+      "Booker points over 27.5",
+      "Booker points over 29.5",
+      "Booker assists over 4.5",
+      "Maxey points over 19.5",
+      "Maxey points over 22.5",
+      "Maxey points over 24.5",
+      "Maxey assists over 4.5",
+      "Edgecombe points over 11.5",
+      "Edgecombe points over 14.5",
+      "Edgecombe rebounds over 3.5",
+      "Brown points over 19.5",
+      "Brown rebounds over 4.5"
+    ],
+    "general": [
+      "Suns win",
+      "Suns -3.5",
+      "76ers win",
+      "76ers +8.5",
+      "match points over 212.5",
+      "match points over 215.5",
+      "match points over 219.5",
+      "match points under 226.5",
+      "Suns points over 109.5",
+      "76ers points over 104.5"
+    ]
+  },
+  "builders": [
+    {
+      "legs": [
+        "Booker points over 29.5",
+        "Maxey points over 19.5",
+        "Suns points over 109.5"
+      ]
+    },
+    {
+      "legs": [
+        "Booker points over 29.5",
+        "Maxey points over 19.5",
+        "match points over 215.5"
+      ]
+    },
+    {
+      "legs": [
+        "Booker points over 27.5",
+        "Maxey points over 19.5",
+        "Suns points over 109.5"
+      ]
+    },
+    {
+      "legs": [
+        "Booker points over 24.5",
+        "Maxey points over 24.5",
+        "match points over 212.5"
+      ]
+    },
+    {
+      "legs": [
+        "Booker points over 24.5",
+        "Edgecombe points over 14.5",
+        "match points over 212.5"
+      ]
+    }
+  ]
+}

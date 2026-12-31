@@ -1,0 +1,62 @@
+{
+  "sport": "football",
+  "name": "Fulham vs Arsenal",
+  "date": "2026-12-30",
+  "notes": [
+    "Goals come from a 70/30 blend of xG and actual goals.",
+    "Shots on target follow a published projection (Fulham 3.2, Arsenal 5.1).",
+    "Havertz: about 0.85 shots on target per 90, trimmed for minutes.",
+    "Corners and cards are partly judgement."
+  ],
+  "sources": [
+    "https://statz.ai/news/19722029-fulham-vs-arsenal-predictions-betting-tips",
+    "https://statz.ai/fpl/stats/teams",
+    "https://statz.ai/player/kai-havertz/32612"
+  ],
+  "home": {
+    "name": "Fulham",
+    "shots": 11.8,
+    "shots_on_target": 3.2,
+    "goals": 0.85,
+    "corners": 4.9,
+    "players": {}
+  },
+  "away": {
+    "name": "Arsenal",
+    "shots": 13.4,
+    "shots_on_target": 5.1,
+    "goals": 1.93,
+    "corners": 4.8,
+    "players": {
+      "Havertz": {
+        "shots": 1.8,
+        "on_target_rate": 0.45
+      }
+    }
+  },
+  "cards": 3.6,
+  "builders": [
+    {
+      "legs": [
+        "Arsenal win",
+        "match goals over 1.5",
+        "Havertz shots on target over 0.5",
+        "match corners over 7.5"
+      ]
+    },
+    {
+      "legs": [
+        "Arsenal win",
+        "match goals over 1.5",
+        "match corners over 7.5",
+        "match cards over 2.5"
+      ]
+    },
+    {
+      "legs": [
+        "Arsenal win",
+        "match goals over 1.5"
+      ]
+    }
+  ]
+}
