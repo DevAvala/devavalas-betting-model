@@ -1,8 +1,8 @@
 # Devavala's Betting Model
 
-Simulates a football or basketball game thousands of times, then works out how often a bet builder lands and what price it is worth.
+Simulates a football, basketball or tennis match thousands of times, then works out how often a bet builder lands and what price it is worth.
 
-**It is not proven yet.** It has not been tested on past games. Prices are only as good as the player and team averages you enter.
+**It is not proven to beat bookmakers.** The tennis model has been [checked against 5,696 past matches](docs/TENNIS_TEST.md), but not against bookmakers' prices. Football and basketball have not been tested on past games yet. Prices are only as good as the averages you enter.
 
 ## Structure
 
@@ -11,7 +11,7 @@ Simulates a football or basketball game thousands of times, then works out how o
 - `agents/`: three roles, each with `skills/` (how to do the job) and `references/` (details to look up)
 - `tasks/`: step-by-step recipes, one `TASK.md` per job
 - `data/games/`: the stats and averages for each game analysed so far
-- `docs/`: the [guide](docs/GUIDE.md), [how the model works](docs/METHOD.md) and a [second-opinion prompt](docs/SECOND_OPINION_PROMPT.md)
+- `docs/`: the [guide](docs/GUIDE.md), [how the model works](docs/METHOD.md), the [tennis test](docs/TENNIS_TEST.md) and a [second-opinion prompt](docs/SECOND_OPINION_PROMPT.md)
 - `betting_model/`: the simulators and pricing code
 - `tests/`: run with `pip install pytest`, then `python -m pytest`
 
@@ -29,7 +29,7 @@ Simulates a football or basketball game thousands of times, then works out how o
 
 | Agent | Skills | References |
 |---|---|---|
-| Game researcher | [Football](agents/game-researcher/skills/football-research.md), [basketball](agents/game-researcher/skills/basketball-research.md), [line-ups and odds](agents/game-researcher/skills/lineup-and-odds-checks.md) | [Stats to collect](agents/game-researcher/references/stats-to-collect.md) |
+| Game researcher | [Football](agents/game-researcher/skills/football-research.md), [basketball](agents/game-researcher/skills/basketball-research.md), [tennis](agents/game-researcher/skills/tennis-research.md), [line-ups and odds](agents/game-researcher/skills/lineup-and-odds-checks.md) | [Stats to collect](agents/game-researcher/references/stats-to-collect.md) |
 | Bet builder analyst | [Set the averages](agents/bet-builder-analyst/skills/set-the-averages.md), [price builders](agents/bet-builder-analyst/skills/price-bet-builders.md) | [Game files](agents/bet-builder-analyst/references/game-file-format.md), [leg wording](agents/bet-builder-analyst/references/leg-wording.md), [settings](agents/bet-builder-analyst/references/model-settings.md) |
 | Results checker | [Check results](agents/results-checker/skills/check-results.md), [keep a record](agents/results-checker/skills/keep-a-record.md) | [Settling rules](agents/results-checker/references/settling-rules.md) |
 
@@ -73,6 +73,7 @@ python -m betting_model record
 3. Write the builders in plain words:
    - `Barnes shots over 1.5`, `Booker points over 29.5`, `Maxey threes over 2.5`
    - `match corners over 8.5`, `Suns points over 109.5`, `match points under 226.5`
+   - `Shelton aces over 7.5`, `match games under 22.5`, `Shelton win set 1`
    - `both teams to score`, `Arsenal win`, `Arsenal or draw`, `Suns -3.5`
 4. Run `compare`. Check line-ups and injuries again just before the game.
 5. Add the result to your own record (see below), **including losing picks and picks you didn't bet**.

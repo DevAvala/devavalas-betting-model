@@ -69,7 +69,48 @@ One JSON file per game in `data/games/`, named `YYYY-MM-DD-home-away.json`. The 
 - `swing` is 0.30 if you leave it out.
 - List at most seven players per team.
 
-## Both sports
+## Tennis
+
+```json
+{
+  "sport": "tennis",
+  "name": "First Player vs Second Player",
+  "date": "2027-01-01",
+  "tour": "atp",
+  "surface": "hard",
+  "best_of": 3,
+  "final_set_tiebreak": 7,
+  "notes": [],
+  "sources": [],
+  "tour_serve_points_won": 0.647,
+  "home_win_chance": 0.63,
+  "home": {
+    "name": "First",
+    "serve_points_won": 0.67, "return_points_won": 0.38,
+    "ace_rate": 0.10, "double_fault_rate": 0.03
+  },
+  "away": {
+    "name": "Second",
+    "serve_points_won": 0.65, "return_points_won": 0.36,
+    "ace_rate": 0.08, "double_fault_rate": 0.04
+  },
+  "legs": {
+    "players": ["First aces over 6.5", "Second double faults over 2.5"],
+    "general": ["First win", "match games over 21.5"]
+  },
+  "builders": [
+    {"legs": ["First win", "First aces over 6.5", "match games over 21.5"]}
+  ]
+}
+```
+
+- `home` is simply the first player listed.
+- `tour` is `atp` for men or `wta` for women. `surface` is for your notes; the model uses `tour_serve_points_won`.
+- `home_win_chance` is optional but recommended. Leave it out to let the averages decide the winner.
+- Use `"best_of": 5` for men's Grand Slam matches, and `"final_set_tiebreak": 10` for all Grand Slams.
+- Rates are per serve point, so 10% is `0.10`.
+
+## All sports
 
 - `legs` is used by the `search` command, `builders` by `compare`.
 - `odds` is optional. It is the bookmaker's price for the whole builder.

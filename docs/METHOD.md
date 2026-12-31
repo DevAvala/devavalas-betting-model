@@ -14,6 +14,14 @@ For each simulated match:
 2. Player points, threes and assists rise and fall with the team's score. Rebounds do not.
 3. Teammates compete for the same shots, and starters lose some minutes in blowouts.
 
+## Tennis
+
+1. Each player's chance of winning a point on serve comes from their serving and the opponent's returning.
+2. If the bookmaker's win chance is given, both players' serving is shifted until the model agrees with it.
+3. On the day, each player lands above or below that level. When one is up, the other is usually down.
+4. Every game, set and tie-break is then played out under the scoring rules.
+5. Aces come out of the serve points won and double faults out of those lost. Both follow how well the player serves on the day.
+
 ## Why legs are not multiplied
 
 Legs in one game affect each other. A big Booker night helps the Suns' total, so those legs land together more often than multiplying suggests. The model counts the simulated games in which every leg lands.
@@ -21,10 +29,12 @@ Legs in one game affect each other. A big Booker night helps the Suns' total, so
 ## Weak spots
 
 - **Inputs matter most.** More simulations do not fix a wrong average. Ten runs agreeing only means the maths is stable.
-- **Some settings are estimates,** not fitted to past games: how much players vary, how strongly teammates compete, and how pressure moves shots and corners.
+- **Some football and basketball settings are estimates,** not fitted to past games: how much players vary, how strongly teammates compete, and how pressure moves shots and corners.
 - **Cards ignore the match situation,** and only one card count is modelled. Check how your bookmaker counts reds.
 - **Overtime, foul trouble and early substitutions** are not modelled separately.
-- **It has not been tested on past games.** That is the most useful next step.
+- **Football and basketball have not been tested on past games.** That is the most useful next step.
+- **Tennis has been,** with [these results](TENNIS_TEST.md), but not against bookmakers' prices.
+- **Tennis injuries and retirements** are not modelled. Doubles are not covered.
 
 ## Keeping a record
 

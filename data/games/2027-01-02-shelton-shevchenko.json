@@ -1,0 +1,66 @@
+{
+  "sport": "tennis",
+  "name": "Ben Shelton vs Alexander Shevchenko (United Cup)",
+  "date": "2027-01-02",
+  "tour": "atp",
+  "surface": "hard",
+  "best_of": 3,
+  "notes": [
+    "Gathered from search summaries on 2026-12-31. Check team selection and prices again before the match.",
+    "Serve and return figures are 2026 averages on all surfaces; no 2026 hard-court split was found.",
+    "Shelton's rates are estimates: about 11.1 aces and 2.8 double faults a match, divided by roughly 77 serve points.",
+    "home_win_chance comes from prices of about 1.13 and 6.00 with the bookmaker's margin removed.",
+    "Shevchenko won their only listed tour meeting, in Miami in March 2026. The averages are not adjusted for it."
+  ],
+  "sources": [
+    "https://www.flashscore.com/match/tennis/shelton-ben-QNuG0Gzb/shevchenko-alexander-jTIB3FIA/odds/",
+    "https://predict.tennis/players/ben-shelton/",
+    "https://stats.tennismylife.org/players/alexander-shevchenko/season/2026"
+  ],
+  "tour_serve_points_won": 0.647,
+  "home_win_chance": 0.84,
+  "home": {
+    "name": "Shelton",
+    "serve_points_won": 0.71,
+    "return_points_won": 0.32,
+    "ace_rate": 0.145,
+    "double_fault_rate": 0.036
+  },
+  "away": {
+    "name": "Shevchenko",
+    "serve_points_won": 0.632,
+    "return_points_won": 0.338,
+    "ace_rate": 0.079,
+    "double_fault_rate": 0.032
+  },
+  "legs": {
+    "players": [
+      "Shelton aces over 7.5",
+      "Shelton aces over 9.5",
+      "Shelton breaks over 1.5",
+      "Shelton breaks over 2.5",
+      "Shelton double faults under 3.5",
+      "Shevchenko aces over 3.5",
+      "Shevchenko aces under 5.5",
+      "Shevchenko double faults over 1.5",
+      "Shevchenko games over 7.5"
+    ],
+    "general": [
+      "Shelton win",
+      "Shelton win set 1",
+      "Shelton -3.5",
+      "Shelton -1.5 sets",
+      "match games over 19.5",
+      "match games under 22.5",
+      "match tie-breaks over 0.5"
+    ]
+  },
+  "builders": [
+    {"legs": ["Shelton win", "match games under 22.5"]},
+    {"legs": ["Shelton -1.5 sets", "Shelton breaks over 1.5"]},
+    {"legs": ["Shelton win", "Shelton aces over 7.5"]},
+    {"legs": ["Shelton -3.5", "Shelton aces over 7.5"]},
+    {"legs": ["Shelton win set 1", "Shelton breaks over 2.5", "Shevchenko aces under 5.5"]},
+    {"legs": ["Shelton -1.5 sets", "Shevchenko games over 7.5", "Shelton aces over 7.5"]}
+  ]
+}

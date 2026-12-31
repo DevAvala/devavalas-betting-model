@@ -50,4 +50,5 @@ Nothing here runs on a schedule. A task runs when you ask for it.
 | `no simulated numbers for` | The name or stat is missing from the game file |
 | `use a half line` | Write 7.5 or 8.5, not 8 |
 | `cannot read leg` | Check the leg wording page |
+| `tour must be atp or wta` | Add `"tour": "atp"` for men or `"tour": "wta"` for women |
 | `player shots do not fit the team totals` | The listed players have more shots than the team allows |

@@ -18,6 +18,16 @@ This step matters most. More simulations cannot fix a wrong average.
 2. **Players:** start from the season average. Move it towards recent form only when there is a reason, such as a missing teammate or more minutes.
 3. **Swing:** about 0.25 for a steady main scorer, about 0.35 for a streaky or lower-usage player. These are estimates.
 
+## Tennis
+1. **Serve and return points won:** use the last 12 months, on this surface if there are enough matches. The model combines each player's serve with the opponent's return.
+2. **Tour average:** use the figure for the surface from [model settings](../references/model-settings.md).
+3. **Win chance:** set `home_win_chance` from the bookmaker's prices. Season averages ignore who the player faced, so this matters.
+   - Chance = (1 ÷ first price) ÷ (1 ÷ first price + 1 ÷ second price)
+   - For 1.50 and 2.60: 0.667 ÷ (0.667 + 0.385) = 0.63
+4. **Aces and double faults:** use the rate per serve point. Raise or lower the ace rate a little if the opponent allows many or few.
+
+If you use the bookmaker's win chance, the model cannot tell you that the winner's price is wrong. Use it for the other legs and for combinations.
+
 ## Keep it honest
 - Keep adjustments small and write the reason under `notes`.
 - Mark every guess as a guess.

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from betting_model import builder, cli
+from betting_model import builder, cli, tennis
 
 GAMES = sorted((Path(__file__).parent.parent / "data" / "games").glob("*.json"))
 FOOTBALL = next(p for p in GAMES if "newcastle" in p.name)
@@ -128,3 +128,64 @@ def test_commands_run(capsys, tmp_path):
     assert cli.main(["record", str(record)]) == 0
     assert cli.main(["legs", "missing.json"]) == 1
     assert "Fair price" in capsys.readouterr().out
+
+
+TENNIS = next(p for p in GAMES if "shelton" in p.name)
+
+
+def tennis_game(**changes):
+    game = {k: v for k, v in builder.load(TENNIS).items() if k != "home_win_chance"}
+    return {**game, **changes}
+
+
+def test_tennis_games_are_held_as_often_as_the_maths_says():
+    p, q = 0.64, 0.36
+    expected = p**4 * (1 + 4 * q + 10 * q**2) + 20 * p**3 * q**3 * p**2 / (p**2 + q**2)
+    won, lost = tennis._service_game(np.random.default_rng(1), np.full(400_000, p))
+    assert (won > lost).mean() == pytest.approx(expected, abs=0.003)
+    assert (won / (won + lost)).min() >= 0
+    assert won.sum() / (won + lost).sum() == pytest.approx(p, abs=0.002)
+
+
+@pytest.mark.parametrize("best_of, tiebreak", [(3, 7), (5, 10)])
+def test_tennis_scores_are_possible_and_fair(best_of, tiebreak):
+    n = 60_000
+    m = tennis.play(np.random.default_rng(2), np.full((2, n), 0.65), best_of, tiebreak)
+    assert (m["sets"].max(0) == best_of // 2 + 1).all()
+    assert (m["sets"][0] > m["sets"][1]).mean() == pytest.approx(0.5, abs=0.01)
+    total, sets = m["games"].sum(0), m["sets"].sum(0)
+    assert (total >= 6 * sets).all() and (total <= 13 * sets).all()
+    assert (m["tiebreaks"] <= sets).all()
+
+
+def test_tennis_matches_the_bookmakers_win_chance():
+    for wanted in (0.25, 0.84):
+        game = tennis_game(home_win_chance=wanted)
+        sim = builder.simulate(game, 100_000, 3)
+        assert builder.chance(sim, game, ["Shelton win"]) == pytest.approx(wanted, abs=0.012)
+
+
+def test_tennis_aces_and_double_faults_match_the_inputs():
+    game = tennis_game()
+    m = builder.simulate(game, 200_000, 4)
+    faults = {**game, "home": {**game["home"], "double_fault_rate": 0.072}}
+    doubled = builder.simulate(faults, 200_000, 4)["Shelton", "double faults"].mean()
+    assert doubled == pytest.approx(2 * m["Shelton", "double faults"].mean(), rel=0.03)
+    assert 8 < m["Shelton", "aces"].mean() < 13  # sourced average is about 11
+
+
+def test_tennis_legs_add_up():
+    game = tennis_game()
+    sim = builder.simulate(game, 50_000, 5)
+    c = lambda *legs: builder.chance(sim, game, legs)
+    assert c("Shelton win") + c("Shevchenko win") == pytest.approx(1)
+    assert c("Shelton win set 1") + c("Shevchenko win set 1") == pytest.approx(1)
+    assert c("Shelton -1.5 sets") == c("Shelton win", "match sets under 2.5")
+    assert c("Shelton -1.5 sets") + c("Shevchenko +1.5 sets") == pytest.approx(1)
+    assert c("Shelton -3.5") + c("Shevchenko +3.5") == pytest.approx(1)
+
+
+@pytest.mark.parametrize("change", [{"tour": "itf"}, {"best_of": 4}, {"home_win_chance": 1.2}])
+def test_bad_tennis_inputs_are_refused(change):
+    with pytest.raises(ValueError):
+        builder.simulate(tennis_game(**change), 100, 6)

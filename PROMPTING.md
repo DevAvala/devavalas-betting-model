@@ -17,6 +17,7 @@ Read AGENTS.md and PROMPTING.md in this repo and follow them. Then show me how t
 | You want | Say |
 |---|---|
 | A bet builder | "Build a bet builder for Arsenal vs Fulham on 2 January." |
+| A tennis builder | "Build a tennis bet builder for Shelton vs Shevchenko, with aces and total games." |
 | A certain price | "Find a builder near 5.0 odds for Suns vs 76ers tonight." |
 | To check a slip | "What is this slip worth?" Then paste the legs and total odds, or add a screenshot. |
 | A last check | "Line-ups are out. Check my Suns builder again." |
@@ -48,7 +49,7 @@ Add any of these:
 ## What it cannot do
 
 - Promise a win. It gives a chance and a fair price.
-- Price a player to score, half-time bets, or one player's cards or fouls.
+- Price a player to score, half-time bets, one player's cards or fouls, or tennis doubles.
 - Give good numbers without good averages, or without running the model.
 
 ---

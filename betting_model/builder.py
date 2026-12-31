@@ -5,13 +5,15 @@ import re
 
 import numpy as np
 
-from . import basketball, football
+from . import basketball, football, tennis
 
-SPORTS = {"football": football, "basketball": basketball}
+SPORTS = {"football": football, "basketball": basketball, "tennis": tennis}
 STATS = {
     "shots on target": "sot", "sot": "sot", "shots": "shots", "goals": "goals",
     "corners": "corners", "cards": "cards", "points": "points",
     "rebounds": "rebounds", "assists": "assists", "threes": "threes",
+    "games": "games", "sets": "sets", "aces": "aces", "double faults": "double faults",
+    "breaks": "breaks", "tie-breaks": "tie-breaks",
 }
 _LINE = re.compile(
     r"^(?P<who>.+?) (?P<stat>%s) (?P<side>over|under) (?P<line>\d+(?:\.\d+)?)$"
@@ -42,7 +44,8 @@ def leg_hits(sim, game, leg):
     """True/False for each simulated game. Examples:
 
     Barnes shots over 1.5 | match corners over 8.5 | both teams to score
-    Phoenix Suns win | Phoenix Suns or draw | Phoenix Suns -3.5
+    Phoenix Suns win | Arsenal or draw | Phoenix Suns -3.5
+    Sinner aces over 7.5 | Sinner -3.5 (games) | Sinner -1.5 sets | Sinner win set 1
     """
     text = leg.strip()
     m = _LINE.match(text)
@@ -64,9 +67,17 @@ def leg_hits(sim, game, leg):
         return (sim[home, "goals"] > 0) & (sim[away, "goals"] > 0)
     if low == "draw" and game["sport"] == "football":
         return margin == 0
-    for name, lead in ((home, margin), (away, -margin)):
+    winner = sim.get(("set margin", "home"), margin)  # tennis is won on sets
+    for name, sign in ((home, 1), (away, -1)):
+        lead = sign * margin
         if low == f"{name} win".lower():
-            return lead > 0
+            return sign * winner > 0
+        if game["sport"] == "tennis":
+            if low == f"{name} win set 1".lower():
+                return sign * sim["first set", "home"] > 0
+            m = re.match(re.escape(name) + r" ([+-]\d+\.5) sets$", text, re.I)
+            if m:
+                return sign * winner + float(m[1]) > 0
         if low == f"{name} or draw".lower() and game["sport"] == "football":
             return lead >= 0
         m = re.match(re.escape(name) + r" ([+-]\d+\.5)$", text, re.I)

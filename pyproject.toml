@@ -1,7 +1,7 @@
 [project]
 name = "devavalas-betting-model"
 version = "0.1.0"
-description = "Simulates football and basketball games to price same-game bet builders"
+description = "Simulates football, basketball and tennis matches to price same-game bet builders"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26"]
 

@@ -23,6 +23,17 @@ What each game-file entry needs, and what it does in the model.
 | player `points`, `threes`, `assists`, `rebounds` | Expected numbers for this game | That player's legs |
 | player `swing` | How much scoring varies from night to night | How often high and low lines land |
 
+## Tennis
+
+| Entry | Collect | What it moves |
+|---|---|---|
+| `serve_points_won` | Share of points won on serve | Everything |
+| `return_points_won` | Share of points won returning | Everything |
+| `tour_serve_points_won` | Tour average on this surface | The balance between serve and return |
+| `home_win_chance` | From the bookmaker's prices | Who wins, and by how much |
+| `ace_rate` | Aces ÷ serve points | Aces |
+| `double_fault_rate` | Double faults ÷ serve points | Double faults |
+
 ## Which source to trust
 
 1. Official league, club or competition pages

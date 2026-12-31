@@ -1,6 +1,6 @@
 # Instructions for AI assistants
 
-This repo prices same-game bet builders for football and basketball by simulating the game.
+This repo prices same-game bet builders for football, basketball and tennis by simulating the game.
 
 1. **Read [PROMPTING.md](PROMPTING.md) first.** Check whether prompt help is ON or OFF, and follow its instructions for the AI.
 2. **Match the request to a task** and follow its steps:

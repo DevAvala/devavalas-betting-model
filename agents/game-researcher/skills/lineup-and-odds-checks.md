@@ -11,6 +11,8 @@ description: Check injuries, line-ups and current odds. Use while researching a 
 3. If a player is out, remove their legs and look at their teammates' averages again.
 4. If a player is doubtful, price the game both with and without them, or skip it.
 
+5. In tennis, check for a withdrawal or a late change of opponent. In team events, check who has been picked.
+
 ## Odds
 1. Use the price for the **whole builder** on the bookmaker's own slip. Multiplying the separate prices usually gives a different number.
 2. Check the wording. "30+" means over 29.5.
