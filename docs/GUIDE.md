@@ -15,6 +15,8 @@ Best if you do not code. Use one that can open this repo, search the web and run
 4. Compare its fair price with your bookmaker's price.
 5. Run `tasks/pre-game-check/TASK.md` once line-ups are out.
 
+Not sure what to say? See [how to prompt it](../PROMPTING.md).
+
 If it gives you a chance without running the model, ask it to run the model.
 
 ## By yourself

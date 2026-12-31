@@ -6,6 +6,8 @@ Simulates a football or basketball game thousands of times, then works out how o
 
 ## Structure
 
+- [`PROMPTING.md`](PROMPTING.md): what to say to an AI using this repo, with a switch to turn prompt help on or off
+- [`AGENTS.md`](AGENTS.md): the instructions the AI follows
 - `agents/`: three roles, each with `skills/` (how to do the job) and `references/` (details to look up)
 - `tasks/`: step-by-step recipes, one `TASK.md` per job
 - `data/games/`: the stats and averages for each game analysed so far
@@ -31,7 +33,7 @@ Simulates a football or basketball game thousands of times, then works out how o
 | Bet builder analyst | [Set the averages](agents/bet-builder-analyst/skills/set-the-averages.md), [price builders](agents/bet-builder-analyst/skills/price-bet-builders.md) | [Game files](agents/bet-builder-analyst/references/game-file-format.md), [leg wording](agents/bet-builder-analyst/references/leg-wording.md), [settings](agents/bet-builder-analyst/references/model-settings.md) |
 | Results checker | [Check results](agents/results-checker/skills/check-results.md), [keep a record](agents/results-checker/skills/keep-a-record.md) | [Settling rules](agents/results-checker/references/settling-rules.md) |
 
-**Using an AI assistant?** Give it this repo and say: "Run `tasks/build-bet-builder/TASK.md` for Arsenal vs Fulham." It needs web search and Python.
+**Using an AI assistant?** Give it this repo and say: "Run `tasks/build-bet-builder/TASK.md` for Arsenal vs Fulham." It needs web search and Python. See [how to prompt it](PROMPTING.md).
 
 ## Set up
 
