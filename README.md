@@ -30,7 +30,7 @@ Simulates a football, basketball or tennis match thousands of times, then works 
 | Agent | Skills | References |
 |---|---|---|
 | Game researcher | [Football](agents/game-researcher/skills/football-research.md), [basketball](agents/game-researcher/skills/basketball-research.md), [tennis](agents/game-researcher/skills/tennis-research.md), [line-ups and odds](agents/game-researcher/skills/lineup-and-odds-checks.md) | [Stats to collect](agents/game-researcher/references/stats-to-collect.md) |
-| Bet builder analyst | [Set the averages](agents/bet-builder-analyst/skills/set-the-averages.md), [price builders](agents/bet-builder-analyst/skills/price-bet-builders.md) | [Game files](agents/bet-builder-analyst/references/game-file-format.md), [leg wording](agents/bet-builder-analyst/references/leg-wording.md), [settings](agents/bet-builder-analyst/references/model-settings.md) |
+| Bet builder analyst | [Set the averages](agents/bet-builder-analyst/skills/set-the-averages.md), [price builders](agents/bet-builder-analyst/skills/price-bet-builders.md), [pick per fixture](agents/bet-builder-analyst/skills/pick-per-fixture.md) | [Game files](agents/bet-builder-analyst/references/game-file-format.md), [leg wording](agents/bet-builder-analyst/references/leg-wording.md), [settings](agents/bet-builder-analyst/references/model-settings.md) |
 | Results checker | [Check results](agents/results-checker/skills/check-results.md), [keep a record](agents/results-checker/skills/keep-a-record.md) | [Settling rules](agents/results-checker/references/settling-rules.md) |
 
 **Using an AI assistant?** Give it this repo and say: "Run `tasks/build-bet-builder/TASK.md` for Arsenal vs Fulham." It needs web search and Python. See [how to prompt it](PROMPTING.md).

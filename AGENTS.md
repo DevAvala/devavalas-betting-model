@@ -9,6 +9,7 @@ This repo prices same-game bet builders for football, basketball and tennis by s
    |---|---|
    | Build a builder | [build-bet-builder](tasks/build-bet-builder/TASK.md) |
    | Find a builder near a price | [find-target-odds](tasks/find-target-odds/TASK.md) |
+   | Pick from a list of fixtures | [pick-per-fixture](agents/bet-builder-analyst/skills/pick-per-fixture.md) (a skill) |
    | Check what a slip is worth | [price-a-slip](tasks/price-a-slip/TASK.md) |
    | Check again before the game | [pre-game-check](tasks/pre-game-check/TASK.md) |
    | Check results | [check-results](tasks/check-results/TASK.md) |
