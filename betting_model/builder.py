@@ -10,7 +10,7 @@ from . import basketball, football, tennis
 SPORTS = {"football": football, "basketball": basketball, "tennis": tennis}
 STATS = {
     "shots on target": "sot", "sot": "sot", "shots": "shots", "goals": "goals",
-    "corners": "corners", "cards": "cards", "points": "points",
+    "corners": "corners", "cards": "cards", "fouls": "fouls", "points": "points",
     "rebounds": "rebounds", "assists": "assists", "threes": "threes",
     "games": "games", "sets": "sets", "aces": "aces", "double faults": "double faults",
     "breaks": "breaks", "tie-breaks": "tie-breaks",

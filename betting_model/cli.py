@@ -1,10 +1,11 @@
-"""Command line: legs, compare, search and record."""
+"""Command line: legs, compare, search, stats and record."""
 import argparse
 import csv
+import datetime as dt
 import json
 import sys
 
-from . import builder
+from . import builder, season_stats
 
 
 def _pct(x):
@@ -53,6 +54,32 @@ def _search(args):
               + " + ".join(r["legs"]))
 
 
+def _stats(args):
+    date = args.date or dt.date.today().isoformat()
+    rows = season_stats.load(args.folder, before=date)
+    names = [season_stats.team_name(rows, x) for x in (args.home, args.away)]
+    avg = season_stats.averages(rows, *names, on=date)
+    if args.json:
+        game = {side: {"name": names[i], **{k: round(v[i], 2) for k, v in avg.items()
+                                            if k != "cards"}}
+                for i, side in enumerate(("home", "away"))}
+        print(json.dumps({**game, "cards": round(sum(avg["cards"]), 2)}, indent=2))
+        return
+    print(f"{names[0]} vs {names[1]}: {len(rows)} league matches, "
+          f"the last on {rows[-1]['date']}\n")
+    print(f"{'Expected':<17}{names[0]:>16}{names[1]:>16}")
+    for stat, (h, a) in avg.items():
+        print(f"{stat.replace('_', ' '):<17}{h:>16.2f}{a:>16.2f}")
+    if args.line:
+        stat, line = args.line[0], float(args.line[1])
+        print(f"\nMatches this season with over {line} {stat.replace('_', ' ')}:")
+        for team in names:
+            made = season_stats.record(rows, team, stat, "over", line)
+            faced = season_stats.record(rows, team, stat, "over", line, against=True)
+            print(f"  {team}: {made[0]} of {made[1]} for them, {faced[0]} of {faced[1]} "
+                  "for their opponents")
+
+
 def _record(args):
     with open(args.file, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -81,6 +108,14 @@ def main(argv=None):
             s.add_argument("--min", type=float, default=3.6)
             s.add_argument("--max", type=float, default=4.6)
             s.add_argument("--top", type=int, default=15)
+    s = sub.add_parser("stats", help="football averages from real match stats")
+    s.add_argument("folder", help="league folder holding season-*.csv files")
+    s.add_argument("home")
+    s.add_argument("away")
+    s.add_argument("--date", help="match date, YYYY-MM-DD; only earlier matches are used")
+    s.add_argument("--line", nargs=2, metavar=("STAT", "LINE"), help="such as: corners 4.5")
+    s.add_argument("--json", action="store_true", help="print it ready for a game file")
+    s.set_defaults(run=_stats)
     s = sub.add_parser("record", help="compare past picks with what the model expected")
     s.add_argument("file", nargs="?", default="results/track_record.csv")
     s.set_defaults(run=_record)

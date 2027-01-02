@@ -2,7 +2,7 @@
 
 Simulates a football, basketball or tennis match thousands of times, then works out how often a bet builder lands and what price it is worth.
 
-**It is not proven to beat bookmakers.** The tennis model has been [checked against 5,696 past matches](docs/TENNIS_TEST.md), but not against bookmakers' prices. Football and basketball have not been tested on past games yet. Prices are only as good as the averages you enter.
+**It is not proven to beat bookmakers.** The tennis model has been [checked against 5,696 past matches](docs/TENNIS_TEST.md), but not against bookmakers' prices. The football [season stats](docs/SEASON_STATS_TEST.md) have been checked on 2,496 past matches, but the football and basketball bet prices have not been tested yet. Prices are only as good as the averages you enter.
 
 ## Structure
 
@@ -11,7 +11,7 @@ Simulates a football, basketball or tennis match thousands of times, then works 
 - `agents/`: three roles, each with `skills/` (how to do the job) and `references/` (details to look up)
 - `tasks/`: step-by-step recipes, one `TASK.md` per job
 - `data/games/`: the stats and averages for each game analysed so far
-- `docs/`: the [guide](docs/GUIDE.md), [how the model works](docs/METHOD.md), the [tennis test](docs/TENNIS_TEST.md) and a [second-opinion prompt](docs/SECOND_OPINION_PROMPT.md)
+- `docs/`: the [guide](docs/GUIDE.md), [how the model works](docs/METHOD.md), the [tennis test](docs/TENNIS_TEST.md), the [season stats test](docs/SEASON_STATS_TEST.md) and a [second-opinion prompt](docs/SECOND_OPINION_PROMPT.md)
 - `betting_model/`: the simulators and pricing code
 - `tests/`: run with `pip install pytest`, then `python -m pytest`
 
@@ -59,6 +59,19 @@ python -m betting_model search data/games/2026-12-31-suns-76ers.json --min 4.5 -
 python -m betting_model record
 ```
 
+**Football averages from real stats**
+
+For the Premier League, La Liga, Serie A, Ligue 1 and Bundesliga, the `stats` command works out each team's expected shots, corners, fouls, cards and goals, allowing for the opponent:
+
+```sh
+# Get the match stats once, next to this repo. Run "git pull" in that folder to update them.
+git clone --depth 1 https://github.com/datasets/football-datasets ../football-datasets
+
+python -m betting_model stats ../football-datasets/datasets/la-liga Espanol Barcelona --line corners 4.5
+```
+
+Add `--json` to print the numbers ready to paste into a game file.
+
 **Reading the result**
 
 - **Chance:** how often every leg landed in the same simulated game.
@@ -78,7 +91,7 @@ python -m betting_model record
 4. Run `compare`. Check line-ups and injuries again just before the game.
 5. Add the result to your own record (see below), **including losing picks and picks you didn't bet**.
 
-The model does not fetch stats or odds. You enter them.
+The model does not fetch odds or news. You enter them.
 
 ## Keep your own record
 

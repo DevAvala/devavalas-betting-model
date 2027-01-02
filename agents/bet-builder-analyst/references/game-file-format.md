@@ -34,6 +34,7 @@ One JSON file per game in `data/games/`, named `YYYY-MM-DD-home-away.json`. The 
 
 - Listed players' shots must add up to less than the team's shots.
 - Goals cannot be higher than shots on target.
+- To bet on fouls, add `"fouls": 12.0` to both teams. Otherwise leave it out.
 
 ## Basketball
 

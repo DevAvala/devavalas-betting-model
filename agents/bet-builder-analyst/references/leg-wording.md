@@ -11,6 +11,7 @@ The model reads legs in plain words. Player and team names must match the game f
 | Total corners | `match corners over 8.5` |
 | Team corners | `Arsenal corners over 4.5` |
 | Total goals or cards | `match goals over 2.5`, `match cards under 5.5` |
+| Team or total fouls | `Arsenal fouls over 10.5`, `match fouls over 22.5` |
 | Total points | `match points over 215.5` |
 | Team points | `Suns points over 109.5` |
 | Winner | `Suns win` |

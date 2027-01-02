@@ -1,4 +1,4 @@
-"""Football simulator: shots -> shots on target -> goals, plus corners and cards.
+"""Football simulator: shots -> shots on target -> goals, plus corners, cards and fouls.
 
 Everything is drawn together for each simulated match, so legs that help or
 hurt each other are priced correctly instead of being multiplied.
@@ -52,6 +52,10 @@ def simulate(game, n, seed):
         out["match", stat] = out[home["name"], stat] + out[away["name"], stat]
     out["match", "cards"] = rng.poisson(game["cards"] * _gamma(rng, 15, n))
     out["margin", "home"] = out[home["name"], "goals"] - out[away["name"], "goals"]
+    if "fouls" in home and "fouls" in away:  # optional, and last so other draws don't move
+        for team in (home, away):
+            out[team["name"], "fouls"] = rng.poisson(team["fouls"] * _gamma(rng, 68, n))
+        out["match", "fouls"] = out[home["name"], "fouls"] + out[away["name"], "fouls"]
     return out
 
 
@@ -64,6 +68,8 @@ def vary(game, rng):
         for key in ("shots", "shots_on_target", "goals"):
             team[key] = team[key] * level
         team["corners"] = team["corners"] * rng.lognormal(0, 0.08)
+        if "fouls" in team:
+            team["fouls"] = team["fouls"] * rng.lognormal(0, 0.08)
         team["players"] = {
             k: {**p, "shots": p["shots"] * level * rng.lognormal(0, 0.10)}
             for k, p in team.get("players", {}).items()

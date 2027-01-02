@@ -6,7 +6,9 @@ For each simulated match:
 
 1. Each side gets a random amount of attacking pressure. When one side is on top, the other tends to shoot less.
 2. Pressure sets shots. Shots become shots on target, and shots on target become goals.
-3. Corners partly follow pressure. Cards are drawn separately.
+3. Corners partly follow pressure. Cards are drawn separately, and so are fouls if you enter them.
+
+**Where the averages can come from.** For five big leagues, the `stats` command rates every team's attack and defence on shots, shots on target, goals, corners, fouls and cards. It uses real matches, with recent ones counting more, and allows for the opponent and for playing at home.
 
 ## Basketball
 
@@ -32,7 +34,8 @@ Legs in one game affect each other. A big Booker night helps the Suns' total, so
 - **Some football and basketball settings are estimates,** not fitted to past games: how much players vary, how strongly teammates compete, and how pressure moves shots and corners.
 - **Cards ignore the match situation,** and only one card count is modelled. Check how your bookmaker counts reds.
 - **Overtime, foul trouble and early substitutions** are not modelled separately.
-- **Football and basketball have not been tested on past games.** That is the most useful next step.
+- **Football and basketball prices have not been tested on past games.** That is the most useful next step. The football averages have, with [these results](SEASON_STATS_TEST.md).
+- **The season stats know nothing about line-ups, injuries or referees,** and are slow to notice league-wide changes.
 - **Tennis has been,** with [these results](TENNIS_TEST.md), but not against bookmakers' prices.
 - **Tennis injuries and retirements** are not modelled. Doubles are not covered.
 

@@ -1,6 +1,6 @@
 # Model settings
 
-The football and basketball settings are estimates, not values fitted to past games. The tennis settings were fitted to real matches; see [the tennis test](../../../docs/TENNIS_TEST.md). Change them in the code only with evidence, and run the tests afterwards.
+The football and basketball settings are estimates, not values fitted to past games, unless marked. The tennis settings were fitted to real matches; see [the tennis test](../../../docs/TENNIS_TEST.md). Change them in the code only with evidence, and run the tests afterwards.
 
 ## Football (`betting_model/football.py`)
 
@@ -9,6 +9,17 @@ The football and basketball settings are estimates, not values fitted to past ga
 | `SWING` | 0.18 | How much attacking pressure varies between matches |
 | Effect on the other side | -0.5 | How far one side being on top trims the other |
 | Corners that follow pressure | 50% | The rest does not depend on who is on top |
+| Spread of fouls | 68 | How much fouls vary between matches. Measured on 2026-27 matches; higher means steadier |
+
+## Football season stats (`betting_model/season_stats.py`)
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `HALF_LIFE` | 300 | Days until a match counts half as much |
+| `PULL` | 40 | How strongly a team is pulled towards the league average |
+| `blend` weight | 0.25 | Share given to the stats when mixed with the bookmaker's line. A judgement, not tested |
+
+The first two were picked on real matches; see [the season stats test](../../../docs/SEASON_STATS_TEST.md).
 
 ## Basketball (`betting_model/basketball.py`)
 
@@ -47,7 +58,7 @@ Calculated from data by Jeff Sackmann / Tennis Abstract, licensed CC BY-NC-SA 4.
 |---|---|
 | Football team attack | 8% |
 | Football player shots | 10%, on top of the team's |
-| Corners | 8% |
+| Corners and fouls | 8% |
 | Cards | 10% |
 | Basketball spread | 1.5 points |
 | Basketball total | 3 points |

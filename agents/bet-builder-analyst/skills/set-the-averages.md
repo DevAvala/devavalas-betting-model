@@ -8,7 +8,9 @@ description: Turn researched stats into the expected numbers for one game and wr
 This step matters most. More simulations cannot fix a wrong average.
 
 ## Football
-1. **Team shots, shots on target, goals and corners:** blend what the team makes with what the opponent allows. Halfway between the two is a fair start.
+**For the Premier League, La Liga, Serie A, Ligue 1 or Bundesliga, start with the `stats` command** in [football research](../../game-researcher/skills/football-research.md). It already allows for the opponent, so skip step 1. Where the bookmaker has a line for the same stat, mix the two: 25% stats, 75% the average that fits the bookmaker's line (`season_stats.blend`). That split is a judgement, so say so in `notes`.
+
+1. **Team shots, shots on target, goals, corners and fouls:** blend what the team makes with what the opponent allows. Halfway between the two is a fair start.
 2. **Goals:** lean on xG more than recent scorelines.
 3. **Players:** start from their season average, then adjust for expected minutes and the opponent.
 4. **Cards:** blend the referee's average with both teams' averages.

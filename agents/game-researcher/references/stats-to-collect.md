@@ -11,6 +11,7 @@ What each game-file entry needs, and what it does in the model.
 | `goals` | Expected goals for this game | Goals, winner, both teams to score |
 | `corners` | Team corners per game | Corners |
 | `cards` | Cards expected in the match | Match cards |
+| `fouls` (optional) | Team fouls per game | Fouls |
 | player `shots` | Player shots in this game | Player shots and shots on target |
 | player `on_target_rate` | Shots on target ÷ shots | Player shots on target |
 
